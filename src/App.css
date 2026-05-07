@@ -1,0 +1,113 @@
+:root {
+  --bg-primary: #050505;
+  --bg-secondary: #0a0a0a;
+  --accent-gold: #D4AF37;
+  --accent-tan: #C5A059;
+  --text-primary: #F5F5F5;
+  --text-secondary: #A0A0A0;
+}
+
+.App {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Layout Utilities */
+.fixed-inset-0 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.max-w-7xl {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Component Specifics */
+.hero-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 5rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.core-outer {
+  width: 16rem;
+  height: 16rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.core-inner {
+  width: 8rem;
+  height: 8rem;
+  border-radius: 9999px;
+  background: linear-gradient(to top right, var(--accent-gold), var(--accent-tan));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .bento-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .md-col-span-2 { grid-column: span 2 / span 2; }
+  .md-row-span-2 { grid-row: span 2 / span 2; }
+}
+
+.btn-primary {
+  padding: 0.75rem 2rem;
+  background: var(--accent-gold);
+  color: black;
+  font-weight: bold;
+  border: 1px solid var(--accent-gold);
+  cursor: pointer;
+  transition: all 0.3s;
+  transform: skewX(-12deg);
+}
+
+.btn-secondary {
+  padding: 0.75rem 2rem;
+  background: transparent;
+  color: white;
+  font-weight: bold;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all 0.3s;
+  transform: skewX(-12deg);
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: var(--accent-gold);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent-gold);
+}
