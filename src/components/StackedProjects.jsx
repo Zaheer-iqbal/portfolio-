@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { projects } from '../data/projectsData';
 import useMobile from '../hooks/useMobile';
+import gsap from 'gsap';
 
 const StackedCard = ({ project, index, totalProjects, progress }) => {
   const isTablet = useMobile(1024);
@@ -31,7 +32,7 @@ const StackedCard = ({ project, index, totalProjects, progress }) => {
         width: '100%',
         maxWidth: '1300px',
         // Auto height on mobile for content flexibility
-        height: isMobile ? 'auto' : isTablet ? '50vh' : '60vh',
+        height: isMobile ? 'auto' : isTablet ? '50vh' : '80vh',
         margin: '0 auto',
         marginBottom: isMobile ? '2rem' : '12vh',
         display: 'flex',
@@ -46,7 +47,7 @@ const StackedCard = ({ project, index, totalProjects, progress }) => {
     >
       {/* Left Side: Specific Project Details */}
       <div style={{
-        flex: isTablet ? 'none' : '1.1',
+        flex: isTablet ? 'none' : '1',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
@@ -73,11 +74,11 @@ const StackedCard = ({ project, index, totalProjects, progress }) => {
           {project.title}
         </h3>
         <p style={{
-          fontSize: isMobile ? '13px' : '15px',
-          color: 'rgba(255,255,255,0.4)',
-          maxWidth: '450px',
-          margin: '0 0 1rem 0',
-          lineHeight: 1.4,
+          fontSize: isMobile ? '13px' : '16px',
+          color: 'rgba(255,255,255,0.7)',
+          maxWidth: '500px',
+          margin: '0 0 1.5rem 0',
+          lineHeight: 1.6,
           display: '-webkit-box',
           WebkitLineClamp: isMobile ? 2 : 4,
           WebkitBoxOrient: 'vertical',
@@ -89,21 +90,34 @@ const StackedCard = ({ project, index, totalProjects, progress }) => {
         {/* Tech Tags - Compact on mobile */}
         <div style={{
           display: 'flex',
-          gap: '0.5rem',
+          gap: '0.6rem',
           flexWrap: 'wrap',
-          marginBottom: isMobile ? '1rem' : '2.5rem'
+          marginBottom: isMobile ? '1.5rem' : '2.5rem'
         }}>
           {project.tech.slice(0, isMobile ? 3 : project.tech.length).map((t, i) => (
-            <span key={i} style={{
-              padding: '0.3rem 0.8rem',
-              borderRadius: '100px',
-              border: '1px solid rgba(255,255,255,0.1)',
-              fontSize: '10px',
-              fontWeight: 700,
-              color: 'rgba(255,255,255,0.6)',
-              background: 'rgba(255,255,255,0.02)',
-              whiteSpace: 'nowrap'
-            }}>
+            <span 
+              key={i} 
+              onMouseEnter={(e) => {
+                gsap.to(e.target, { rotateY: 360, scale: 1.1, duration: 0.6, ease: 'power2.out' });
+              }}
+              onMouseLeave={(e) => {
+                gsap.to(e.target, { rotateY: 0, scale: 1, duration: 0.6, ease: 'power2.out' });
+              }}
+              style={{
+                padding: '0.4rem 1rem',
+                borderRadius: '100px',
+                border: '1px solid rgba(255,255,255,0.1)',
+                fontSize: '11px',
+                fontWeight: 700,
+                color: 'rgba(255,255,255,0.8)',
+                background: 'rgba(255,255,255,0.03)',
+                whiteSpace: 'nowrap',
+                cursor: 'pointer',
+                display: 'inline-block',
+                transformStyle: 'preserve-3d',
+                perspective: '1000px'
+              }}
+            >
               {t}
             </span>
           ))}
@@ -135,23 +149,29 @@ const StackedCard = ({ project, index, totalProjects, progress }) => {
 
       {/* Right Side: Image Showcase */}
       <div style={{
-        flex: isTablet ? '1' : '1.4',
+        flex: isTablet ? '1' : 'none',
+        width: isTablet ? '100%' : 'auto',
         position: 'relative',
         borderRadius: isMobile ? '12px' : '24px',
         overflow: 'hidden',
         background: '#111',
         border: '1px solid rgba(255,255,255,0.05)',
-        minHeight: isMobile ? '120px' : 'auto'
+        minHeight: isMobile ? '250px' : 'auto',
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center'
       }}>
-        <motion.div
+        <motion.img
+          src={project.img}
+          alt={project.title}
           style={{
-            position: 'absolute',
-            inset: 0,
-            background: `url(${project.img}) center center / cover no-repeat`,
+            height: '100%',
+            width: 'auto',
+            maxWidth: '100%',
+            objectFit: 'contain',
             scale: useTransform(progress, range, [1, 1.1])
           }}
         />
-        {!isTablet && <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, #050505 0%, transparent 25%)' }} />}
       </div>
     </motion.div>
   );

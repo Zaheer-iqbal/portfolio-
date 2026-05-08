@@ -16,10 +16,10 @@ const CornerBracket = ({ position }) => {
       height: '24px',
       [isTop ? 'top' : 'bottom']: '10px',
       [isLeft ? 'left' : 'right']: '10px',
-      borderTop: isTop ? '3px solid var(--primary)' : 'none',
-      borderBottom: !isTop ? '3px solid var(--primary)' : 'none',
-      borderLeft: isLeft ? '3px solid var(--primary)' : 'none',
-      borderRight: !isLeft ? '3px solid var(--primary)' : 'none',
+      borderTop: isTop ? '1.5px solid var(--primary)' : 'none',
+      borderBottom: !isTop ? '1.5px solid var(--primary)' : 'none',
+      borderLeft: isLeft ? '1.5px solid var(--primary)' : 'none',
+      borderRight: !isLeft ? '1.5px solid var(--primary)' : 'none',
       zIndex: 2,
       opacity: 0.8,
       boxShadow: '0 0 15px var(--primary)'
@@ -35,7 +35,7 @@ const FormInput = ({ label, type = "text", placeholder, value, onChange, require
 
 
   return (
-    <div style={{ marginBottom: '1.5rem', position: 'relative' }}>
+    <div style={{ marginBottom: '1rem', position: 'relative' }}>
       <label style={{ 
         display: 'block', 
         fontSize: '11px', 
@@ -52,7 +52,7 @@ const FormInput = ({ label, type = "text", placeholder, value, onChange, require
         <Component
           required={required}
           type={type}
-          rows={isTextArea ? 4 : undefined}
+          rows={isTextArea ? 3 : undefined}
           placeholder={placeholder}
           value={value}
           onChange={onChange}
@@ -66,7 +66,7 @@ const FormInput = ({ label, type = "text", placeholder, value, onChange, require
             borderRadius: '16px',
             outline: 'none',
             color: '#fff',
-            padding: isMobile ? '0.8rem 1rem' : '1.2rem',
+            padding: '0.8rem 1rem',
             fontSize: '14px',
             fontFamily: "'Plus Jakarta Sans', sans-serif",
             transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
@@ -112,18 +112,40 @@ const HireMeModal = ({ isOpen, onClose }) => {
     y.set(0);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsTransmitting(true);
-    setTimeout(() => {
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/iqbalzaheer759@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          _subject: `New Portfolio Message from ${formData.name}`,
+          _captcha: 'false'
+        })
+      });
+      const result = await response.json();
+      if (result.success === 'true' || result.success === true) {
+        setIsTransmitting(false);
+        setIsSuccess(true);
+        setTimeout(() => {
+          setIsSuccess(false);
+          onClose();
+          setFormData({ name: '', email: '', message: '' });
+        }, 3000);
+      } else {
+        throw new Error('Failed');
+      }
+    } catch (error) {
       setIsTransmitting(false);
-      setIsSuccess(true);
-      setTimeout(() => {
-        setIsSuccess(false);
-        onClose();
-        setFormData({ name: '', email: '', message: '' });
-      }, 3000);
-    }, 2000);
+      alert('Message send karne mein masla hua. Please dobara try karein.');
+    }
   };
 
   return (
@@ -175,46 +197,16 @@ const HireMeModal = ({ isOpen, onClose }) => {
             }}
           >
             <div style={{
-              background: 'rgba(15, 23, 42, 0.9)', // More solid for readability
-              backdropFilter: 'blur(40px)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              borderRadius: isMobile ? '24px' : '40px',
-              padding: isMobile ? '1.5rem' : '3.5rem',
-              boxShadow: '0 50px 100px rgba(0, 0, 0, 0.8), inset 0 0 80px rgba(139, 92, 246, 0.05)',
+              background: '#0b0c10', 
+              border: '1px solid rgba(255, 255, 255, 0.05)',
+              borderRadius: isMobile ? '16px' : '24px',
+              padding: isMobile ? '1.5rem' : '2.5rem',
+              boxShadow: '0 30px 60px rgba(0, 0, 0, 0.4)',
               position: 'relative',
-              overflowX: 'hidden',
-              overflowY: 'auto', // Enable scroll for long forms on mobile
-              transform: isMobile ? 'none' : 'translateZ(50px)',
-              scrollbarWidth: 'none', // Hide scrollbar for clean look
-              msOverflowStyle: 'none'
+              overflow: 'hidden'
             }}>
-              {/* Hide scanner on mobile for performance and clarity */}
-              {!isMobile && (
-                <motion.div 
-                  initial={{ top: '-100%' }}
-                  animate={{ top: '200%' }}
-                  transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-                  style={{
-                    position: 'absolute',
-                    left: 0,
-                    right: 0,
-                    height: '2px',
-                    background: 'linear-gradient(90deg, transparent, var(--primary), transparent)',
-                    boxShadow: '0 0 20px var(--primary)',
-                    zIndex: 5,
-                    opacity: 0.4
-                  }}
-                />
-              )}
-
-
-              <CornerBracket position="top-left" />
-              <CornerBracket position="top-right" />
-              <CornerBracket position="bottom-left" />
-              <CornerBracket position="bottom-right" />
-
               {/* Header */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '2rem', transform: 'translateZ(30px)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.2rem', transform: 'translateZ(30px)' }}>
                 <div>
                   <h3 style={{ 
                     fontSize: isMobile ? '1.5rem' : '2.2rem', 
@@ -224,7 +216,7 @@ const HireMeModal = ({ isOpen, onClose }) => {
                     letterSpacing: '-0.02em',
                     textTransform: 'uppercase'
                   }}>
-                    GET IN <span style={{ color: 'var(--primary)', filter: 'drop-shadow(0 0 10px var(--primary))' }}>TOUCH</span>
+                    GET IN <span style={{ color: 'var(--primary)' }}>TOUCH</span>
                   </h3>
                   <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: isMobile ? '0.75rem' : '0.85rem', marginTop: '0.4rem', fontWeight: 600 }}>
                     Have a project in mind? Let's build it together.
@@ -325,13 +317,13 @@ const HireMeModal = ({ isOpen, onClose }) => {
                     type="submit"
                     style={{
                       width: '100%',
-                      background: 'var(--primary)',
+                      background: 'linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%)',
                       color: '#fff',
                       border: 'none',
                       padding: '1.2rem',
                       fontWeight: '900',
                       fontSize: '14px',
-                      borderRadius: '16px',
+                      borderRadius: '12px',
                       textTransform: 'uppercase',
                       letterSpacing: '0.2rem',
                       cursor: isTransmitting ? 'not-allowed' : 'pointer',

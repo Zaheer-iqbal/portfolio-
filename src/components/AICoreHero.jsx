@@ -178,10 +178,10 @@ const OrisaHero = ({ onProjectSelect, onHoverChange }) => {
           rotateX: isMobile ? 0 : rotateX,
           rotateY: isMobile ? 0 : rotateY,
           display: 'flex',
-          flexDirection: isMobile ? 'column' : 'row',
+          flexDirection: isMobile ? 'column-reverse' : 'row',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: isMobile ? '3rem' : '4rem'
+          gap: isMobile ? '2.5rem' : '4rem'
         }}
       >
         {/* Left Content: Text */}
@@ -201,6 +201,7 @@ const OrisaHero = ({ onProjectSelect, onHoverChange }) => {
               fontWeight: 900,
               lineHeight: 1,
               marginBottom: isMobile ? '1rem' : '1.5rem',
+              marginTop: '4rem',
               color: 'var(--text-main)',
               letterSpacing: '-0.04em',
               textAlign: isMobile ? 'center' : 'left'
@@ -245,7 +246,7 @@ const OrisaHero = ({ onProjectSelect, onHoverChange }) => {
               fontWeight: 400
             }}
           >
-            Crafting premium mobile experiences with Flutter & Dart. Specialized in high-performance apps with seamless animations and scalable architectures.
+            I turn ideas into beautiful, fast mobile apps using Flutter & Dart. Whether it's smooth animations, real-time features, or scalable backends — I build apps that people actually love to use.
           </motion.p>
 
           <motion.div variants={itemVariants} style={{ 
@@ -300,7 +301,8 @@ const OrisaHero = ({ onProjectSelect, onHoverChange }) => {
           alignItems: 'center',
           position: 'relative',
           width: isMobile ? '100%' : 'auto',
-          minHeight: isMobile ? '400px' : '600px'
+          minHeight: isMobile ? '400px' : '600px',
+          marginTop: isMobile ? '0' : '2rem'
         }}>
           {/* Central Image Container */}
           <motion.div

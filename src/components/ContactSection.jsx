@@ -66,7 +66,8 @@ const ContactSection = () => {
     <section id="contact" style={{
       padding: isMobile ? '6rem 1.5rem 4rem 1.5rem' : '8rem 8% 4rem 8%',
       backgroundColor: '#050505',
-      height: isMobile ? 'auto' : '100vh',
+      minHeight: isMobile ? 'auto' : '100vh',
+      height: 'auto',
       display: 'flex',
       flexDirection: 'column',
       justifyContent: 'center',
@@ -167,13 +168,14 @@ const ContactSection = () => {
           {/* Main 3D Tilted Card - NOW A CIRCLE */}
           <TiltCard
             style={{
-              padding: '2rem',
-              background: 'rgba(255, 255, 255, 0.95)',
+              padding: isMobile ? '1.2rem' : '2rem',
+              background: isMobile ? 'linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%)' : 'rgba(255, 255, 255, 0.95)',
               borderRadius: '50%', // Circle
-              boxShadow: '0 50px 100px rgba(0,0,0,0.5)',
+              boxShadow: isMobile ? '0 20px 40px rgba(139, 92, 246, 0.15), inset 0 0 0 1px rgba(255,255,255,0.8)' : '0 50px 100px rgba(0,0,0,0.5)',
+              border: isMobile ? '1px solid rgba(139, 92, 246, 0.2)' : 'none',
               zIndex: 10,
-              width: isMobile ? '140px' : '220px',
-              height: isMobile ? '140px' : '220px',
+              width: '220px',
+              height: '220px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -183,8 +185,8 @@ const ContactSection = () => {
 
           >
             <div style={{ transform: "translateZ(60px)" }}>
-              <h3 style={{ fontSize: isMobile ? '1rem' : '1.2rem', fontWeight: 900, color: '#000', marginBottom: '0.2rem' }}>App Development</h3>
-              <p style={{ color: 'rgba(0,0,0,0.6)', fontSize: isMobile ? '0.7rem' : '0.8rem', lineHeight: 1.3, fontWeight: 700 }}>
+              <h3 style={{ fontSize: isMobile ? '0.9rem' : '1.2rem', fontWeight: 900, color: '#111', marginBottom: '0.3rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>App Development</h3>
+              <p style={{ color: 'rgba(0,0,0,0.6)', fontSize: isMobile ? '0.65rem' : '0.8rem', lineHeight: 1.4, fontWeight: 600 }}>
                 High-Performance<br />
                 Scalable & Secure<br />
                 Future-Ready Code

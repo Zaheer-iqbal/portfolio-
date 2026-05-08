@@ -59,21 +59,21 @@ const RoboticNav = ({ onHireClick }) => {
         display: 'flex',
         justifyContent: 'center',
         zIndex: 2000,
-        padding: isMobile ? '0 0.5rem' : '0 1rem'
+        padding: '0'
       }}>
 
         <motion.nav
           initial={{ y: -100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           style={{
-            width: isMobile ? 'calc(100% - 1.5rem)' : 'auto',
-            minWidth: isMobile ? 'none' : '800px',
+            width: isMobile ? 'calc(100% - 28px)' : 'auto',
+            minWidth: isMobile ? 'none' : 'min(800px, 100%)',
             background: isMobile ? 'rgba(5, 5, 5, 0.95)' : (scrolled ? 'rgba(5, 5, 5, 0.9)' : 'rgba(5, 5, 5, 0.7)'),
             backdropFilter: 'blur(20px)',
             WebkitBackdropFilter: 'blur(20px)',
             border: '1px solid rgba(255, 255, 255, 0.15)',
             borderRadius: isMobile ? '20px' : '100px',
-            padding: isMobile ? '0.6rem 1rem' : '0.6rem 0.8rem 0.6rem 2rem',
+            padding: isMobile ? '0.6rem 14px' : '0.6rem 0.8rem 0.6rem 2rem',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -104,7 +104,7 @@ const RoboticNav = ({ onHireClick }) => {
               transition={{ duration: 2, repeat: Infinity }}
               style={{ width: isMobile ? '8px' : '10px', height: isMobile ? '8px' : '10px', background: 'var(--primary)', borderRadius: '2px', rotate: '45deg' }}
             />
-            Zaheer
+            Zaheer Iqbal
           </div>
 
           {/* Center Links (Desktop) */}
@@ -161,7 +161,7 @@ const RoboticNav = ({ onHireClick }) => {
                 background: 'var(--primary)',
                 color: 'white',
                 border: 'none',
-                padding: isMobile ? '0.5rem 0.8rem' : '0.7rem 1.8rem',
+                padding: isMobile ? '0.5rem' : '0.7rem 1.8rem',
                 borderRadius: '100px',
                 fontSize: isMobile ? '11px' : '13px',
                 fontWeight: '800',
@@ -175,8 +175,7 @@ const RoboticNav = ({ onHireClick }) => {
               }}
             >
               {isMobile ? (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <span>MENU</span>
+                <div style={{ display: 'flex', alignItems: 'center' }}>
                   <div style={{ width: '16px', height: '12px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                     <motion.div animate={{ rotate: isOpen ? 45 : 0, y: isOpen ? 5 : 0 }} style={{ height: '2px', background: '#fff', width: '100%' }} />
                     <motion.div animate={{ opacity: isOpen ? 0 : 1 }} style={{ height: '2px', background: '#fff', width: '100%' }} />

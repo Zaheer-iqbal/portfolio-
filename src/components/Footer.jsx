@@ -6,6 +6,7 @@ const Footer = () => {
   return (
     <footer style={{ 
       backgroundColor: '#020617', 
+      marginTop: isMobile ? '0' : '8rem',
       padding: '2rem 5vw', 
       borderTop: '1px solid rgba(255, 255, 255, 0.03)',
       color: 'rgba(255, 255, 255, 0.3)',
