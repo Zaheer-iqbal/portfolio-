@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { motion, AnimatePresence, useScroll } from 'framer-motion';
 import useMobile from '../hooks/useMobile';
 import mobileAppVideo from '../assets/app.inrto.mp4';
 import webVideo from '../assets/web intro.mp4';

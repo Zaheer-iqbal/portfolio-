@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion, useSpring, useMotionValue, useScroll } from 'framer-motion';
+import { motion, useMotionValue } from 'framer-motion';
 
 const CustomCursor = () => {
   const cursorX = useMotionValue(-100);
@@ -13,15 +13,6 @@ const CustomCursor = () => {
     const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
     if (isTouch) setIsVisible(false);
   }, []);
-
-  // Trending: Scroll Progress for Cursor Ring
-  const { scrollYProgress } = useScroll();
-  const smoothProgress = useSpring(scrollYProgress, { damping: 20, stiffness: 100 });
-
-  // Smooth springs for the follower ring
-  const springConfig = { damping: 25, stiffness: 250 };
-  const followerX = useSpring(cursorX, springConfig);
-  const followerY = useSpring(cursorY, springConfig);
 
   useEffect(() => {
     if (!isVisible) return;
@@ -58,7 +49,7 @@ const CustomCursor = () => {
       window.removeEventListener('mouseup', handleMouseUp);
       window.removeEventListener('mouseover', handleMouseOver);
     };
-  }, [cursorX, cursorY]);
+  }, [cursorX, cursorY, isVisible]);
 
   if (!isVisible) return null;
 

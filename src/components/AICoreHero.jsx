@@ -1,9 +1,6 @@
-import React, { useRef, useEffect, Suspense } from 'react';
-import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useSpring, useMotionValue, useTransform } from 'framer-motion';
 import useMobile from '../hooks/useMobile';
-import CyberRiver from './CyberRiver';
-import LiquidBackground from './LiquidBackground';
-import CyberCore3D from './CyberCore3D';
 import flutterLogo from '../assets/images/flutter.png';
 import firebaseLogo from '../assets/images/firebase.png';
 import apiLogo from '../assets/images/api.png';
@@ -12,11 +9,6 @@ import kotlinLogo from '../assets/images/kotlin.png';
 import bgVideo from '../assets/intro2.mp4';
 import profileImg from '../assets/images/profile1.png';
 
-const ArrowIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
 
 const OrisaHero = ({ onProjectSelect, onHoverChange }) => {
   const isMobile = useMobile(1024);

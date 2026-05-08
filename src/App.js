@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 
 import AmbientAurora from './components/AmbientAurora';
@@ -62,8 +62,6 @@ const ScrollProgressBar = () => {
 
 const App = () => {
   const [showIntro, setShowIntro] = useState(true);
-  const [selectedProject, setSelectedProject] = useState(null);
-  const [isHeroHovered, setIsHeroHovered] = useState(false);
   const [isHireModalOpen, setIsHireModalOpen] = useState(false);
 
   return (
@@ -84,8 +82,6 @@ const App = () => {
 
 
         <OrisaHero
-          onProjectSelect={setSelectedProject}
-          onHoverChange={setIsHeroHovered}
         />
 
         <SectionReveal>

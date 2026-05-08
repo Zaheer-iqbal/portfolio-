@@ -1,6 +1,6 @@
 import React, { useRef, useMemo } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Sphere, MeshDistortMaterial, Stars, Float, PerspectiveCamera, Environment, MeshWobbleMaterial } from '@react-three/drei';
+import { Sphere, MeshDistortMaterial, Stars, Float, PerspectiveCamera, Environment } from '@react-three/drei';
 import * as THREE from 'three';
 
 const ParticleRing = ({ count = 120, radius = 2.5, speed = 1, color = "#9D5CFF" }) => {

@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import useMobile from '../hooks/useMobile';
 
@@ -6,29 +6,8 @@ const XIcon = ({ size = 20 }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
 );
 
-const CornerBracket = ({ position }) => {
-  const isTop = position.includes('top');
-  const isLeft = position.includes('left');
-  return (
-    <div style={{
-      position: 'absolute',
-      width: '24px',
-      height: '24px',
-      [isTop ? 'top' : 'bottom']: '10px',
-      [isLeft ? 'left' : 'right']: '10px',
-      borderTop: isTop ? '1.5px solid var(--primary)' : 'none',
-      borderBottom: !isTop ? '1.5px solid var(--primary)' : 'none',
-      borderLeft: isLeft ? '1.5px solid var(--primary)' : 'none',
-      borderRight: !isLeft ? '1.5px solid var(--primary)' : 'none',
-      zIndex: 2,
-      opacity: 0.8,
-      boxShadow: '0 0 15px var(--primary)'
-    }} />
-  );
-};
 
 const FormInput = ({ label, type = "text", placeholder, value, onChange, required, isTextArea }) => {
-  const isMobile = useMobile(1024);
 
   const [isFocused, setIsFocused] = useState(false);
   const Component = isTextArea ? 'textarea' : 'input';
