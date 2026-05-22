@@ -340,9 +340,17 @@ h4 {
 
 /* Responsive Typography & Utilities */
 @media (max-width: 1024px) {
-  h1 { font-size: 3.5rem !important; }
-  h2 { font-size: 2.5rem !important; }
-  .container { padding: 0 1.5rem; }
+  h1 {
+    font-size: 3.5rem !important;
+  }
+
+  h2 {
+    font-size: 2.5rem !important;
+  }
+
+  .container {
+    padding: 0 1.5rem;
+  }
 }
 
 @media (max-width: 768px) {
@@ -364,7 +372,7 @@ h4 {
     font-size: 0.95rem !important;
     line-height: 1.5 !important;
   }
-  
+
   .container {
     padding: 0 1.25rem;
   }

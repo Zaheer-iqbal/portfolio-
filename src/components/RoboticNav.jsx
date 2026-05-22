@@ -171,6 +171,7 @@ const RoboticNav = ({ onHireClick }) => {
                 cursor: 'pointer',
                 textTransform: 'uppercase',
                 letterSpacing: '0.05em',
+                flexShrink: 0,
                 boxShadow: '0 4px 15px var(--primary-glow)'
               }}
             >

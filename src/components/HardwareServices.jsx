@@ -95,6 +95,8 @@ const HardwareServices = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
             >
+              <div className="reveal-text">
+                <span>
               <h2 style={{
                 fontSize: isMobile ? '2.5rem' : '4rem',
                 fontWeight: 900,
@@ -107,7 +109,7 @@ const HardwareServices = () => {
                 MY <span style={{ color: 'var(--primary)' }}>SERVICES</span>
               </h2>
               <div style={{ width: '60px', height: '4px', background: 'var(--primary)', margin: '1.5rem 0' }} />
-              <p style={{
+              <p className="fade-up" style={{
                 fontSize: isMobile ? '1.1rem' : '1.2rem',
                 fontWeight: 400,
                 color: 'rgba(255,255,255,0.6)',
@@ -117,9 +119,12 @@ const HardwareServices = () => {
               }}>
                 Crafting elite digital experiences with precision and passion.
               </p>
+                </span>
+              </div>
             </motion.div>
 
             <motion.div
+              className="stagger-container"
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-100px" }}

@@ -23,8 +23,8 @@ const SectionReveal = ({ children }) => (
     initial={{ opacity: 0, y: 100, scale: 0.95, filter: 'blur(15px)' }}
     whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
     viewport={{ once: false, margin: "-10% 0px -10% 0px" }}
-    transition={{ 
-      duration: 1.2, 
+    transition={{
+      duration: 1.2,
       ease: [0.16, 1, 0.3, 1], // Custom cinematic cubic-bezier
       opacity: { duration: 0.8 },
       filter: { duration: 1 }
@@ -61,7 +61,7 @@ const ScrollProgressBar = () => {
 
 
 const App = () => {
-  const [showIntro, setShowIntro] = useState(true);
+  const [showIntro, setShowIntro] = useState(false);
   const [isHireModalOpen, setIsHireModalOpen] = useState(false);
 
   return (
